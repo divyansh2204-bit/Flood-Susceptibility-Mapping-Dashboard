@@ -22,6 +22,11 @@ b = [str(x) for x in m["ahp_breaks"]]
 right.dataframe(pd.DataFrame({"AHP class": m["class_names"], "Score": [f"below {b[0]}"] + [
     f"{x} to {y}" for x, y in zip(b, b[1:])] + [f"{b[-1]} and above"]}), hide_index=True, width="stretch")
 
+st.subheader("Note on tied AHP scores")
+st.markdown(f"AHP with the corrected TWI has a saved AUC of **{L.ahp_auc(L.AHP_FIX):.3f}**. Many cells share the same AHP "
+            "score, and rounding noise in the computer arithmetic split some of those ties. With exact ties the AUC is "
+            f"**{L.ahp_fix_auc_exact_ties():.3f}**. The conclusions are unchanged.")
+
 st.subheader("Limitations")
 st.markdown(f"""
 - **Only the radar-covered north is tested.** The analysed domain is {d['km2']:,.1f} km², about

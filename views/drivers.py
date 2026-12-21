@@ -20,7 +20,8 @@ with st.expander("Show as a table"):
     st.dataframe(s[["label", "ahp_weight", "shap_share_Random forest", "shap_share_XGBoost", "perm_share"]].round(3)
                  .set_axis(["Factor", "AHP weight", "SHAP, random forest", "SHAP, XGBoost",
                             "Permutation importance, random forest"], axis=1), hide_index=True, width="stretch")
-st.caption("Importance describes the model, not physical cause.")
+st.caption("SHAP shares come from the final model (in-sample): it is fitted to all sampled cells, because the aim is to "
+           "explain the model, not to test it. Importance describes the model, not physical cause.")
 
 st.subheader("The cropland caveat")
 lc = L.table("flood_share_by_land_cover")
@@ -51,6 +52,8 @@ st.markdown(f"Without cropland, AHP does have skill (AUC {L.cv(L.AHP, experiment
             f"The random forest's main factors without cropland are {nc.label.iloc[0].lower()} "
             f"({nc.shap_share_d_no_cropland.iloc[0]:.3f}) and {nc.label.iloc[1].lower()} "
             f"({nc.shap_share_d_no_cropland.iloc[1]:.3f}), the two that AHP weights most.")
+
+st.caption("The factor shares without cropland also come from a model fitted to all its sampled cells (in-sample).")
 
 st.subheader("Topographic wetness index: original and corrected")
 t = L.table("twi_old_vs_correct").set_index("scope").loc["domain"]

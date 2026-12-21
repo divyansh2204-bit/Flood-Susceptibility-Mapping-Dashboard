@@ -83,6 +83,32 @@ def exposure(zone):
     return table("exposure").set_index("zone").loc[zone]
 
 
+RECOMPUTED = "recomputed from out-of-fold scores"
+
+
+@st.cache_data
+def rf_quintiles():
+    """Equal-area classes 1-5 of the out-of-fold random forest score; ties at a break go to the upper class."""
+    v = cells().rf_oof.to_numpy()
+    return np.digitize(v, np.quantile(v, [0.2, 0.4, 0.6, 0.8])) + 1
+
+
+def cell_exposure(mask):
+    """Area, built-up and cropland of a set of cells, counted on the exported cells."""
+    lulc = cells().lulc.to_numpy()[mask]
+    names = {v: int(k) for k, v in method()["esa_names"].items()}
+    ha = np.prod(method()["cell_size_m"]) / 1e4
+    return pd.Series(dict(zone_area_km2=len(lulc) * ha / 100, builtup_ha=(lulc == names["Built-up"]).sum() * ha,
+                          cropland_ha=(lulc == names["Cropland"]).sum() * ha))
+
+
+@st.cache_data
+def ahp_fix_auc_exact_ties():
+    """AUC of the corrected-TWI AHP score after removing rounding noise: true scores are multiples of 0.01."""
+    c = cells()
+    return roc(c.label, c.ahp_corrected.round(2))[2]
+
+
 def roc(label, score):
     """ROC points and area; tied scores form one step."""
     label, score = np.asarray(label), np.asarray(score)

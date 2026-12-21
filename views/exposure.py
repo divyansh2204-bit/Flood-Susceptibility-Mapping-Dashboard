@@ -4,7 +4,7 @@ import streamlit as st
 import loaders as L
 
 st.title("Exposure")
-st.markdown("Built-up land and cropland inside each zone, from the 10 m ESA WorldCover 2021 map. **Every figure depends on "
+st.markdown("Built-up land and cropland inside each zone, from the ESA WorldCover 2021 map (10 m unless noted). **Every figure depends on "
             "the area it covers**, so the area is always shown beside it.")
 
 st.subheader("Inside the August 2024 flood extent")
@@ -22,14 +22,19 @@ st.caption("The whole radar scene reaches well beyond the study area. Do not com
            "exposure. Radar often misses flooding among buildings, so built-up figures are probably too low.")
 
 st.subheader("Inside the areas ranked most susceptible")
-q = [("AHP, top two quintile classes", "AHP top two quintiles, analysed domain"),
-     ("Random forest, top two quintile classes", "ML top two quintiles, analysed domain"),
-     ("Whole analysed domain", "Context: whole analysed domain")]
-rows = [L.exposure(z) for _, z in q]
-st.dataframe(pd.DataFrame({"Zone": [n for n, _ in q], "Zone area (km²)": [f"{r.zone_area_km2:,.1f}" for r in rows],
-                           "Built-up (ha)": [f"{r.builtup_ha:,.1f}" for r in rows],
-                           "Cropland (ha)": [f"{r.cropland_ha:,.1f}" for r in rows]}), hide_index=True, width="stretch")
-st.caption(f"The two zones are not the same size ({rows[0].zone_area_km2:,.1f} and {rows[1].zone_area_km2:,.1f} km²) "
+ahp, everything = (L.exposure(z) for z in ("AHP top two quintiles, analysed domain", "Context: whole analysed domain"))
+rf = L.cell_exposure(L.rf_quintiles() >= 4)
+check = L.cell_exposure(L.rf_quintiles() >= 1)
+rows = [("AHP, top two quintile classes", ahp, "saved result, 10 m"),
+        ("Random forest, top two quintile classes", rf, f"{L.RECOMPUTED}, 30 m"),
+        ("Whole analysed domain", everything, "saved result, 10 m")]
+st.dataframe(pd.DataFrame([{"Zone": n, "Zone area (km²)": f"{r.zone_area_km2:,.1f}",
+                            "Built-up (ha)": f"{r.builtup_ha:,.1f}", "Cropland (ha)": f"{r.cropland_ha:,.1f}",
+                            "Basis": b} for n, r, b in rows]), hide_index=True, width="stretch")
+st.caption(f"The random forest row is {L.RECOMPUTED}, so no cell is ranked by a model that trained on its block. It counts "
+           "whole 30 m cells. The same count over the whole domain gives "
+           f"{check.builtup_ha:,.1f} ha built-up and {check.cropland_ha:,.1f} ha cropland, close to the saved figures.")
+st.caption(f"The two zones are not the same size ({ahp.zone_area_km2:,.1f} and {rf.zone_area_km2:,.1f} km²) "
            "because many cells share an AHP score. The model learned from radar labels that rarely mark buildings as "
            "flooded, so its low built-up figure does not mean built-up land is safe.")
 

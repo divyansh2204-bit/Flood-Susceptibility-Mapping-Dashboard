@@ -80,6 +80,39 @@ def test_model_comparison_numbers():
     assert f"**{rnd:.3f}**" in text and f"**{SPATIAL[0][1]}**" in text
 
 
+def test_exposure_uses_out_of_fold_quintiles():
+    at = full_app("exposure.py")
+    t = at.dataframe[0].value.set_index("Zone")
+    c = pd.read_csv(ROOT / "assets/cells.csv.gz")
+    ha = L.method()["cell_size_m"][0] * L.method()["cell_size_m"][1] / 1e4
+    top = c[c.rf_oof >= c.rf_oof.quantile(0.6)]
+    rf = t.loc["Random forest, top two quintile classes"]
+    assert L.RECOMPUTED in rf.Basis
+    assert rf["Zone area (km²)"] == f"{len(top) * ha / 100:,.1f}"
+    assert rf["Built-up (ha)"] == f"{(top.lulc == 50).sum() * ha:,.1f}"
+    assert rf["Cropland (ha)"] == f"{(top.lulc == 40).sum() * ha:,.1f}"
+    saved = pd.read_csv(ROOT / "assets/tables/exposure.csv").set_index("zone")
+    ahp = saved.loc["AHP top two quintiles, analysed domain"]
+    assert t.loc["AHP, top two quintile classes", "Built-up (ha)"] == f"{ahp.builtup_ha:,.1f}"
+    final = saved.loc["ML top two quintiles, analysed domain"]
+    shown = " ".join([*t.astype(str).to_numpy().ravel(), *(x.value for x in at.caption)])
+    assert f"{final.builtup_ha:,.1f}" not in shown and f"{final.cropland_ha:,.1f}" not in shown
+
+
+def test_cell_count_is_close_to_saved_exposure():
+    saved = L.exposure("Context: whole analysed domain")
+    got = L.cell_exposure(L.rf_quintiles() >= 1)
+    for k in ("zone_area_km2", "builtup_ha", "cropland_ha"):
+        assert got[k] == pytest.approx(saved[k], rel=0.01)
+
+
+def test_method_note_on_ties():
+    text = " ".join(m.value for m in full_app("method.py").markdown)
+    saved = pd.read_csv(ROOT / "assets/tables/ahp_auc.csv").set_index("map").loc["AHP, correct TWI", "auc_roc"]
+    assert f"saved AUC of **{saved:.3f}**" in text and f"**{L.ahp_fix_auc_exact_ties():.3f}**" in text
+    assert 0 < saved - L.ahp_fix_auc_exact_ties() < 0.005
+
+
 def test_ghat_buffer_choice():
     at = full_app("exposure.py")
     at.segmented_control[0].set_value(2).run()
