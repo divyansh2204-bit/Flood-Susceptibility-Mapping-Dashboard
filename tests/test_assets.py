@@ -3,8 +3,10 @@ import json
 import re
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
+from PIL import Image
 
 import loaders as L
 import mapview
@@ -51,6 +53,30 @@ def test_fold_auc_recomputed(model):
     auc = pd.Series([L.roc(g.label, g[L.OOF_COLUMNS[model]])[2] for _, g in o.groupby("fold")])
     assert auc.mean() == pytest.approx(L.cv(model).auc_mean, abs=1e-3)
     assert auc.std() == pytest.approx(L.cv(model).auc_std, abs=1e-3)
+
+
+def test_ml_quintiles_come_from_out_of_fold_score():
+    meta = L.layers()["ml_quintiles"]
+    assert meta["source"].endswith("fsi_ml_probability_spatial_oof.tif") and meta["resampling"] == "nearest"
+    assert "quintiles of the out-of-fold rf score" in meta["note"].lower()
+    q = L.rf_quintiles()
+    assert np.bincount(q, minlength=6)[1:] / len(q) == pytest.approx([0.2] * 5, abs=0.001)
+    c, r = L.cells(), 6378137.0
+    x, y = r * np.radians(c.lon), r * np.log(np.tan(np.pi / 4 + np.radians(c.lat) / 2))
+    a, _, x0, _, e, y0 = meta["transform_3857"]
+    img = np.array(Image.open(ASSETS / "layers/ml_quintiles.png"))
+    px = img[((y - y0) / e).astype(int), ((x - x0) / a).astype(int)]
+    colors = np.array([[int(k["color"][i:i + 2], 16) for i in (1, 3, 5)] + [255] for k in meta["classes"]])
+    assert (px == colors[q - 1]).all(), "map colour differs from the class computed from cells.csv.gz"
+
+
+def test_no_layer_from_final_model():
+    final = {"fsi_ml_probability.tif", "fsi_ml_classes.tif", "fsi_ml_classes_quintiles.tif"}
+    for k, m in L.layers().items():
+        assert Path(m["source"]).name not in final, k
+        assert "final model" not in m["note"].lower(), k
+    script = (ROOT / "scripts/export_layers.py").read_text()
+    assert not [f for f in final if f in script]
 
 
 def test_flood_extent_area():

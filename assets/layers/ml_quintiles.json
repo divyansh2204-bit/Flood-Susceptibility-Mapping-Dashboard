@@ -1,6 +1,6 @@
 {
  "key": "ml_quintiles",
- "title": "Random forest quintile classes",
+ "title": "Random forest quintile classes (out-of-fold)",
  "group": "Susceptibility",
  "kind": "categorical",
  "units": "class",
@@ -31,8 +31,8 @@
    "color": "#6f2a0a"
   }
  ],
- "note": "From the final model, which was trained on all sampled cells including every flooded cell. Use the out-of-fold score to judge skill.",
- "source": "data/processed/fsi_ml_classes_quintiles.tif",
+ "note": "Quintiles of the out-of-fold RF score, ranked within the analysed domain: each class covers a fifth of the area.",
+ "source": "data/processed/fsi_ml_probability_spatial_oof.tif",
  "resampling": "nearest",
  "crs": "EPSG:3857",
  "width": 1866,

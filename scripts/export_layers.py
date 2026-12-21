@@ -1,15 +1,16 @@
 """Export web-ready layers and tables from the original analysis folder into assets/.
 
-    python scripts/export_layers.py /path/to/original/project
+    python scripts/export_layers.py /path/to/original/project                       # everything
+    python scripts/export_layers.py /path/to/original/project --only ml_quintiles   # one map layer
 
 The original project is only read. Needs rasterio, geopandas, pandas, numpy, scikit-learn and pillow
 (none of which the dashboard itself needs, apart from pandas and numpy).
 """
+import argparse
 import ast
 import json
 import re
 import shutil
-import sys
 from pathlib import Path
 
 import geopandas as gpd
@@ -27,7 +28,11 @@ from rasterio.windows import Window, from_bounds
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
 
-SRC = Path(sys.argv[1]).expanduser().resolve()
+ap = argparse.ArgumentParser()
+ap.add_argument("source")
+ap.add_argument("--only", metavar="LAYER", help="write this map layer only; leave every other file alone")
+ARGS = ap.parse_args()
+SRC = Path(ARGS.source).expanduser().resolve()
 OUT = Path(__file__).resolve().parents[1] / "assets"
 assert SRC != OUT.parent and SRC not in OUT.parents, "output must be outside the original project"
 LAYERS, VECTORS, TABLES = OUT / "layers", OUT / "vectors", OUT / "tables"
@@ -79,6 +84,8 @@ def rgb(h):
 
 
 def save_layer(key, rgba, dt, meta):
+    if ARGS.only and key != ARGS.only:
+        return
     Image.fromarray(rgba, "RGBA").save(LAYERS / f"{key}.png", optimize=True)
     h, w = rgba.shape[:2]
     west, south, east, north = transform_bounds(WEB, "EPSG:4326", *array_bounds(h, w, dt))
@@ -128,6 +135,15 @@ def categorical(key, rel, title, group, classes, note="", a=None, tr=GRID_T, uni
                                   note=note, source=rel, resampling="nearest"))
 
 
+def quintiles(a):
+    """Classes 1-5 of equal area over the domain. Scores are first rounded as in cells.csv.gz, so the map and the
+    table give identical classes; a score equal to a break goes to the upper class, as in the AHP quintiles."""
+    v = a[DOMAIN].astype(float).round(5)
+    out = np.full(a.shape, np.nan, "float32")
+    out[DOMAIN] = np.digitize(v, np.quantile(v, [0.2, 0.4, 0.6, 0.8])) + 1
+    return out
+
+
 def rasters():
     p, i = "data/processed/", "data/interim/"
     study = gpd.read_file(SRC / "data/raw/processed/study_area_boundery_32644.gpkg").to_crs(CRS)
@@ -168,9 +184,10 @@ def rasters():
     q = [(k + 1, n, SUSC5[k]) for k, n in enumerate(names)]
     categorical("ahp_quintiles", p + "fsi_ahp_classes_quintiles.tif", "AHP quintile classes", "Susceptibility", q,
                 "Ranked within the analysed domain. Many cells share an AHP score, so class areas are unequal.")
-    categorical("ml_quintiles", p + "fsi_ml_classes_quintiles.tif", "Random forest quintile classes",
-                "Susceptibility", q, "From the final model, which was trained on all sampled cells including every "
-                "flooded cell. Use the out-of-fold score to judge skill.")
+    rel = p + "fsi_ml_probability_spatial_oof.tif"
+    categorical("ml_quintiles", rel, "Random forest quintile classes (out-of-fold)", "Susceptibility", q,
+                "Quintiles of the out-of-fold RF score, ranked within the analysed domain: each class covers a fifth of "
+                "the area.", a=quintiles(read_domain(rel)))
 
     for key, title, units, d in (("elevation", "Elevation", "m", 0), ("slope", "Slope", "degrees", 1),
                                  ("twi", "Topographic wetness index (corrected)", "index", 1),
@@ -302,6 +319,9 @@ def main():
     for d in (LAYERS, VECTORS, TABLES):
         d.mkdir(parents=True, exist_ok=True)
     flood_km2 = rasters()
+    if ARGS.only:
+        assert (LAYERS / f"{ARGS.only}.png").exists(), f"unknown layer {ARGS.only}"
+        return
     print(f"exported 10 m flood extent: {flood_km2:.4f} km2")
     vectors()
     cells()
