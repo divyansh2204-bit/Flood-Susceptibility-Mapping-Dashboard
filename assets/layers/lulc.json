@@ -1,0 +1,68 @@
+{
+ "key": "lulc",
+ "title": "Land cover (ESA WorldCover 2021)",
+ "group": "Factors",
+ "kind": "categorical",
+ "units": "class",
+ "classes": [
+  {
+   "value": 10,
+   "label": "Tree cover",
+   "color": "#006400"
+  },
+  {
+   "value": 20,
+   "label": "Shrubland",
+   "color": "#ffbb22"
+  },
+  {
+   "value": 30,
+   "label": "Grassland",
+   "color": "#ffff4c"
+  },
+  {
+   "value": 40,
+   "label": "Cropland",
+   "color": "#f096ff"
+  },
+  {
+   "value": 50,
+   "label": "Built-up",
+   "color": "#fa0000"
+  },
+  {
+   "value": 60,
+   "label": "Bare/sparse",
+   "color": "#b4b4b4"
+  },
+  {
+   "value": 90,
+   "label": "Herbaceous wetland",
+   "color": "#0096a0"
+  }
+ ],
+ "note": "",
+ "source": "data/interim/lulc.tif",
+ "resampling": "nearest",
+ "crs": "EPSG:3857",
+ "width": 1866,
+ "height": 430,
+ "bounds": [
+  [
+   23.097014687507137,
+   79.78279039973295
+  ],
+  [
+   23.156195395617445,
+   80.05231891147899
+  ]
+ ],
+ "transform_3857": [
+  16.07919436325748,
+  0.0,
+  8881379.601364747,
+  0.0,
+  -16.65963398249583,
+  2650918.789370415
+ ]
+}

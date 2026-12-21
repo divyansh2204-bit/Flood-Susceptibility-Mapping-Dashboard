@@ -1,0 +1,20 @@
+step,cells,area_km2
+Study area polygon (cell centre inside),808551.0,705.7900164823798
+& fully inside SAR flood footprint,188536.0,164.5744381585354
+& inside district DEM,188536.0,164.5744381585354
+& not permanent water (ESA 80),184773.0,161.28968823920664
+& raw ML factor layers valid,184716.0,161.23993252690215
+& all 7 AHP reclass layers valid = analysis domain,182623.0,159.41293768737117
+Cells removed because an AHP reclass layer is no data (flat or river cells),2093.0,1.8269948395309894
+  of which flooded (fraction >= 0.5),196.0,0.1710898177487214
+  no data in dist_river_reclass,562.0,0.49057386517745627
+  no data in elev_reclass,0.0,0.0
+  no data in ndwi_reclass,0.0,0.0
+  no data in slope_reclass,1276.0,1.1138296298335129
+  no data in twi_reclass,1270.0,1.1085921864330417
+  no data in rainfall_reclass,0.0,0.0
+  no data in lulc_reclass,0.0,0.0
+"Domain: flooded cells (label = 1, fraction >= 0.5)",5955.0,5.19816257496753
+Domain: non-flooded cells (label = 0),176668.0,154.21477511240363
+Domain: cells with any flooded 10 m pixel (fraction > 0),9613.0,8.391257234788055
+Domain: flooded area from fractions (sum of fraction x cell area),,5.3023223876953125

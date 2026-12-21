@@ -1,0 +1,42 @@
+{
+ "key": "twi",
+ "title": "Topographic wetness index (corrected)",
+ "group": "Factors",
+ "kind": "continuous",
+ "units": "index",
+ "min": 5.8,
+ "max": 13.9,
+ "palette": [
+  "#cce3fd",
+  "#9dc8f7",
+  "#6aabf1",
+  "#338ced",
+  "#2370cd",
+  "#1757ac",
+  "#0e3d7e"
+ ],
+ "note": "Colours cover the middle 96% of values.",
+ "source": "data/interim/twi.tif",
+ "resampling": "bilinear",
+ "crs": "EPSG:3857",
+ "width": 933,
+ "height": 215,
+ "bounds": [
+  [
+   23.097014687507137,
+   79.78279039973295
+  ],
+  [
+   23.156195395617445,
+   80.05231891147899
+  ]
+ ],
+ "transform_3857": [
+  32.15838872651496,
+  0.0,
+  8881379.601364747,
+  0.0,
+  -33.31926796499166,
+  2650918.789370415
+ ]
+}

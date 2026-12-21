@@ -1,0 +1,37 @@
+{
+ "cell_size_m": [
+  29.542135458588803,
+  29.547871873902164
+ ],
+ "ahp_breaks": [
+  2.28,
+  2.84,
+  3.4,
+  4.0
+ ],
+ "class_names": [
+  "Very Low",
+  "Low",
+  "Moderate",
+  "High",
+  "Very High"
+ ],
+ "esa_names": {
+  "0": "No data",
+  "10": "Tree cover",
+  "20": "Shrubland",
+  "30": "Grassland",
+  "40": "Cropland",
+  "50": "Built-up",
+  "60": "Bare/sparse",
+  "70": "Snow/ice",
+  "80": "Permanent water",
+  "90": "Herbaceous wetland",
+  "95": "Mangroves",
+  "100": "Moss/lichen"
+ },
+ "ahp_land_cover_cell_m": 5284.3495,
+ "rainfall_cell_m": 5284.3495,
+ "flood_raster_cell_m": 10.0,
+ "exported_flood_extent_km2": 6.0043
+}

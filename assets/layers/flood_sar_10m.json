@@ -1,0 +1,38 @@
+{
+ "key": "flood_sar_10m",
+ "title": "SAR flood extent, August 2024 (10 m)",
+ "group": "Observed flood",
+ "kind": "categorical",
+ "units": "class",
+ "classes": [
+  {
+   "value": 1,
+   "label": "Flooded (Sentinel-1)",
+   "color": "#1757ac"
+  }
+ ],
+ "note": "Study-area part of the satellite flood map.",
+ "source": "data/raw/GEE/flood_extent_jabalpur_2024.tif",
+ "resampling": "nearest",
+ "crs": "EPSG:3857",
+ "width": 2729,
+ "height": 608,
+ "bounds": [
+  [
+   23.098092096088948,
+   79.78412806752716
+  ],
+  [
+   23.15486469548406,
+   80.05108638928643
+  ]
+ ],
+ "transform_3857": [
+  10.889580227653784,
+  0.0,
+  8881528.50986245,
+  0.0,
+  -11.302865035820032,
+  2650757.6774661485
+ ]
+}

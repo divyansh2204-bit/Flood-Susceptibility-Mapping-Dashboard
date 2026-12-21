@@ -1,0 +1,42 @@
+{
+ "key": "ahp_corrected",
+ "title": "AHP score (corrected TWI)",
+ "group": "Susceptibility",
+ "kind": "continuous",
+ "units": "score, 1-5 scale",
+ "min": 3.1600000858306885,
+ "max": 4.789999961853027,
+ "palette": [
+  "#fde3d3",
+  "#fac4a3",
+  "#f7a172",
+  "#f47230",
+  "#d1551a",
+  "#a33f10",
+  "#6f2a0a"
+ ],
+ "note": "Both AHP score layers share one colour scale.",
+ "source": "data/processed/fsi_ahp_twifix.tif",
+ "resampling": "bilinear",
+ "crs": "EPSG:3857",
+ "width": 933,
+ "height": 215,
+ "bounds": [
+  [
+   23.097014687507137,
+   79.78279039973295
+  ],
+  [
+   23.156195395617445,
+   80.05231891147899
+  ]
+ ],
+ "transform_3857": [
+  32.15838872651496,
+  0.0,
+  8881379.601364747,
+  0.0,
+  -33.31926796499166,
+  2650918.789370415
+ ]
+}

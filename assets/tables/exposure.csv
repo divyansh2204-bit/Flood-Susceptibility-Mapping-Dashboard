@@ -1,0 +1,10 @@
+zone,scope,zone_area_km2,builtup_px,builtup_ha,cropland_px,cropland_ha
+"2024 flood extent, full SAR footprint",full GEE footprint,62.7476,4615,46.15,584647,5846.47
+"2024 flood extent, study-area part",study area box,6.0043,867,8.67,38735,387.35
+"2024 flood extent, analysed domain",analysis domain,5.3004,831,8.31,37749,377.49
+"AHP High + Very High (fixed breaks), analysed domain",analysis domain,159.4442,192063,1920.63,602387,6023.87
+"ML High + Very High (AHP class proportions), analysed domain",analysis domain,159.4442,192063,1920.63,602387,6023.87
+"AHP top two quintiles, analysed domain",analysis domain,73.0077,113270,1132.7,281640,2816.4
+"ML top two quintiles, analysed domain",analysis domain,63.7425,12560,125.60000000000001,457166,4571.66
+"Context: AHP High + Very High (fixed breaks), whole study area",study area,547.0273,277511,2775.11,2645541,26455.41
+Context: whole analysed domain,analysis domain,159.4442,192063,1920.63,602387,6023.87

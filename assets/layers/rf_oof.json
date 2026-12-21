@@ -1,0 +1,42 @@
+{
+ "key": "rf_oof",
+ "title": "Random forest score (out-of-fold)",
+ "group": "Susceptibility",
+ "kind": "continuous",
+ "units": "relative score",
+ "min": 0.0,
+ "max": 1.0,
+ "palette": [
+  "#fde3d3",
+  "#fac4a3",
+  "#f7a172",
+  "#f47230",
+  "#d1551a",
+  "#a33f10",
+  "#6f2a0a"
+ ],
+ "note": "Each cell is scored by a model that did not train on its block, so straight edges mark block boundaries. Uncalibrated: compare cells, do not read as a probability.",
+ "source": "data/processed/fsi_ml_probability_spatial_oof.tif",
+ "resampling": "bilinear",
+ "crs": "EPSG:3857",
+ "width": 933,
+ "height": 215,
+ "bounds": [
+  [
+   23.097014687507137,
+   79.78279039973295
+  ],
+  [
+   23.156195395617445,
+   80.05231891147899
+  ]
+ ],
+ "transform_3857": [
+  32.15838872651496,
+  0.0,
+  8881379.601364747,
+  0.0,
+  -33.31926796499166,
+  2650918.789370415
+ ]
+}

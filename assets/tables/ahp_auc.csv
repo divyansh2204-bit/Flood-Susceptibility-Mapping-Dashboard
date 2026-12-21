@@ -1,0 +1,3 @@
+map,cells,flooded,auc_roc,success_rate_auc,n_unique_fsi_values
+AHP (original TWI),182623,5955,0.5063245280958575,0.5061182968719108,59
+"AHP, correct TWI",182623,5955,0.5526708457710988,0.5509533464059209,127

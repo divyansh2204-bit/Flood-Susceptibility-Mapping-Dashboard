@@ -1,0 +1,38 @@
+{
+ "key": "flood_label",
+ "title": "Flood label used by the models (30 m)",
+ "group": "Observed flood",
+ "kind": "categorical",
+ "units": "class",
+ "classes": [
+  {
+   "value": 1,
+   "label": "Flooded cell",
+   "color": "#1757ac"
+  }
+ ],
+ "note": "A cell counts as flooded when at least half of it was flooded.",
+ "source": "data/interim/label.tif",
+ "resampling": "nearest",
+ "crs": "EPSG:3857",
+ "width": 1866,
+ "height": 430,
+ "bounds": [
+  [
+   23.097014687507137,
+   79.78279039973295
+  ],
+  [
+   23.156195395617445,
+   80.05231891147899
+  ]
+ ],
+ "transform_3857": [
+  16.07919436325748,
+  0.0,
+  8881379.601364747,
+  0.0,
+  -16.65963398249583,
+  2650918.789370415
+ ]
+}

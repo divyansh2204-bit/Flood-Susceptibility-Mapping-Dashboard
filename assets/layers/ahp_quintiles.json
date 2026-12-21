@@ -1,0 +1,58 @@
+{
+ "key": "ahp_quintiles",
+ "title": "AHP quintile classes",
+ "group": "Susceptibility",
+ "kind": "categorical",
+ "units": "class",
+ "classes": [
+  {
+   "value": 1,
+   "label": "Very Low",
+   "color": "#fde3d3"
+  },
+  {
+   "value": 2,
+   "label": "Low",
+   "color": "#f9b48a"
+  },
+  {
+   "value": 3,
+   "label": "Moderate",
+   "color": "#f47230"
+  },
+  {
+   "value": 4,
+   "label": "High",
+   "color": "#b94a14"
+  },
+  {
+   "value": 5,
+   "label": "Very High",
+   "color": "#6f2a0a"
+  }
+ ],
+ "note": "Ranked within the analysed domain. Many cells share an AHP score, so class areas are unequal.",
+ "source": "data/processed/fsi_ahp_classes_quintiles.tif",
+ "resampling": "nearest",
+ "crs": "EPSG:3857",
+ "width": 1866,
+ "height": 430,
+ "bounds": [
+  [
+   23.097014687507137,
+   79.78279039973295
+  ],
+  [
+   23.156195395617445,
+   80.05231891147899
+  ]
+ ],
+ "transform_3857": [
+  16.07919436325748,
+  0.0,
+  8881379.601364747,
+  0.0,
+  -16.65963398249583,
+  2650918.789370415
+ ]
+}
